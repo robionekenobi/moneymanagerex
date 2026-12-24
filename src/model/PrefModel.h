@@ -39,6 +39,11 @@ public:
         UNUSED,
         DEFAULT
     };
+    enum TRX_INITIAL_FOCUS {
+        FOCUS_FIRST = 0,    // first field of the dialog (date)
+        FOCUS_AMOUNT,
+        FOCUS_PAYEE
+    };
     enum THEME_MODE {
         AUTO = 0,
         LIGHT,
@@ -105,6 +110,7 @@ private:
     int m_trans_category_transfer_none = PrefModel::NONE;  // TRANSACTION_CATEGORY_TRANSFER_NONE
     TrxStatus m_trx_status = TrxStatus();               // TRANSACTION_STATUS_RECONCILED
     int m_trans_date_default = 0;                       // TRANSACTION_DATE_DEFAULT
+    int m_trans_initial_focus = FOCUS_FIRST;            // TRANSACTION_INITIAL_FOCUS
     bool m_send_usage_stats = true;                     // SENDUSAGESTATS
     bool m_check_news = true;                           // CHECKNEWS
     int m_theme_mode = PrefModel::AUTO;                 // THEMEMODE
@@ -285,6 +291,11 @@ public:
     void loadTransDateDefault();
     void saveTransDateDefault(const int value);
     int getTransDateDefault() const noexcept;
+
+    // m_trans_initial_focus
+    void loadTransInitialFocus();
+    void saveTransInitialFocus(const int value);
+    int getTransInitialFocus() const noexcept;
 
     // m_send_usage_stats
     void loadSendUsageStats();
@@ -512,6 +523,11 @@ inline TrxStatus PrefModel::getTrxStatus() const noexcept
 inline int PrefModel::getTransDateDefault() const noexcept
 {
     return m_trans_date_default;
+}
+
+inline int PrefModel::getTransInitialFocus() const noexcept
+{
+    return m_trans_initial_focus;
 }
 
 inline bool PrefModel::getCheckNews() const noexcept
